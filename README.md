@@ -2,6 +2,9 @@
 
 > Built by [Chamath Ratnayake](https://www.upwork.com/freelancers/~01d43aed89b25923e0) — full-stack developer available for booking/POS platforms, analytics tracking, and SaaS engineering work.
 
+> **License:** Shown for portfolio/demonstration purposes only. All rights reserved — see [LICENSE](LICENSE). No permission is granted to copy, reuse, or redistribute this code.
+
+
 
 Internal booking-management CRM and client-facing proposal/waiver/payment pages for **Active Games Events** (activegamesevents.com) — a Dubai experiential-events venue (Chaos Karts, Pac-Man Live, Hyper Tag).
 
