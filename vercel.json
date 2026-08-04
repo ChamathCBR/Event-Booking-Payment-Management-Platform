@@ -1,0 +1,74 @@
+{
+  "functions": {
+    "api/webhook-inquiry.js": {
+      "maxDuration": 60,
+      "memory": 1024
+    },
+    "api/revio-instagram-lead.js": {
+      "maxDuration": 30,
+      "memory": 1024
+    },
+    "api/website-inquiry.js": {
+      "maxDuration": 30,
+      "memory": 1024
+    },
+    "api/**": {
+      "maxDuration": 30,
+      "memory": 1024
+    }
+  },
+  "regions": ["iad1"],
+  "crons": [
+    {
+      "path": "/api/cron-healthcheck",
+      "schedule": "*/15 * * * *"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
+        { "key": "X-DNS-Prefetch-Control", "value": "off" }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/webhook/inquiry",
+      "destination": "/api/webhook-inquiry"
+    },
+    {
+      "source": "/api/webhook/revio-instagram",
+      "destination": "/api/revio-instagram-lead"
+    },
+    {
+      "source": "/api/revio-instagram-lead",
+      "destination": "/api/revio-instagram-lead"
+    },
+    {
+      "source": "/api/website-inquiry",
+      "destination": "/api/website-inquiry"
+    },
+    {
+      "source": "/api/cron-import-inquiries",
+      "destination": "/api/cron-import-inquiries"
+    },
+    {
+      "source": "/api/stripe-webhook",
+      "destination": "/api/stripe-webhook.js"
+    },
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index.js"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

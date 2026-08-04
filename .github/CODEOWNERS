@@ -1,0 +1,5 @@
+# Rushd owns approval for all production app changes.
+* @rushdmowjee
+
+# Protect the ownership policy itself.
+/.github/CODEOWNERS @rushdmowjee

@@ -1,0 +1,46 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Local debug artifacts / dumps at repo root (keep the root clean)
+/booking_*.json
+/test_*.png
+/test_*.html
+
+# Backups written by dev-scripts/backfill-waiver-signatures.mjs. These contain
+# participant names, ages, guardian phone numbers for minors, and signature
+# images — they must never be committed.
+/waiver-signatures-backup-*.json
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.vercel
+.vercel.old
+.firebase
+# Environment / secrets — never commit ANY env file with real values.
+# Broad patterns so files like `.env.vercel.production` or `server/.env`
+# can never be tracked again. Only `.env.example` (placeholder values) is allowed.
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example

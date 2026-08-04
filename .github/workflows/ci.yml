@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  # Deliberately no `branches` filter. It matches on the PR's BASE branch, so
+  # any prefix absent from the list got no check run at all — not a failure,
+  # just silence, which is easy to misread as green when merging a stack.
+  # Enumerating prefixes re-opens that gap every time a new one appears: when
+  # this filter listed main/security/feat/fix, the repo also had chore/**,
+  # codex/** and unprefixed branches (check-access), none of them gated.
+  # Gating every PR regardless of base has no such failure mode.
+  pull_request:
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm test
+
+      - name: Build
+        run: npm run build
